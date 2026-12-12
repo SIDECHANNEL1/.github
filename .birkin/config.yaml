@@ -1,0 +1,109 @@
+# Birkin Project Specification (.birkin/config.yaml)
+# Enforced mechanically by Birkin across CLI, git hooks, CI, Claude Code, and Hermes.
+version: 1
+project:
+  name: .github
+  languages: []
+  exclude_globs:
+  - .git/**
+  - '**/.git/**'
+  - '**/.venv/**'
+  - '**/venv/**'
+  - '**/node_modules/**'
+  - '**/target/**'
+  - '**/.lake/**'
+  - '**/dist/**'
+  - '**/build/**'
+  - '**/__pycache__/**'
+  - '**/*.pyc'
+  - '**/.pytest_cache/**'
+  - '**/.ruff_cache/**'
+  - '**/*.egg-info/**'
+  - '**/.birkin/ledger/**'
+orientation:
+  entry_docs:
+  - profile/README.md
+  max_entry_doc_lines: 180
+  verify_markdown_links: true
+  required_docs: [SECURITY.md, SUPPORT.md, CONTRIBUTING.md, CODE_OF_CONDUCT.md, PULL_REQUEST_TEMPLATE.md]
+  require_committed_spec: true
+  max_review_age_days: 90
+architecture:
+  layers: []
+  forbidden_imports: []
+  max_file_lines: 600
+  file_line_exemptions:
+  - '**/tests/**'
+  - '**/__tests__/**'
+  - '**/fixture/**'
+  - '**/fixtures/**'
+  - '**/generated/**'
+  - '**/*_test.go'
+  - '**/test_*.py'
+  - '**/*_test.py'
+  - '**/*.test.js'
+  - '**/*.spec.js'
+  - '**/*.test.jsx'
+  - '**/*.spec.jsx'
+  - '**/*.test.ts'
+  - '**/*.spec.ts'
+  - '**/*.test.tsx'
+  - '**/*.spec.tsx'
+  - '**/tests.rs'
+  - '**/*_test.rs'
+  - '**/*_tests.rs'
+verify:
+  commands:
+    - name: private-disclosure
+      cmd: >-
+        for f in SECURITY.md profile/README.md CONTRIBUTING.md SUPPORT.md ISSUE_TEMPLATE/bug.yml; do
+          grep -Fq https://github.com/SIDECHANNEL1/.github/security/advisories/new "$f" || exit 1;
+        done
+    - name: templates
+      cmd: test -s ISSUE_TEMPLATE/bug.yml && test -s ISSUE_TEMPLATE/feature.yml && test -s PULL_REQUEST_TEMPLATE.md
+  check_ci_parity: true
+invariants:
+  forbid_secrets: true
+  secret_exempt_globs:
+  - tests/**
+  - '**/*_test.*'
+  - '**/*.test.*'
+  english_prose_only: false
+  prose_exempt_globs: []
+  forbid_debug_leftovers: false
+  custom_regex_rules: []
+telemetry:
+  enabled: true
+  ledger_path: null
+  thrash_threshold: 3
+  thrash_window_minutes: 30
+  stale_rule_min_runs: 20
+proofs:
+  emit_path: null
+  timeout_seconds: 120
+  memory_limit_mb: 4096
+  require_zero_sorry: true
+  require_standard_axioms_only: true
+  prove_architecture: true
+  require_bound_specs: false
+  state_machines: []
+  policies:
+    - id: initial-security-disclosure
+      allow_patterns: ["github:private-advisory"]
+      deny_patterns: ["github:public-*"]
+      must_allow: ["github:private-advisory"]
+      must_deny: ["github:public-issue", "github:public-pull-request", "github:public-discussion"]
+      require_deny_dominance: true
+  lean_projects: []
+  ui_uniformity: null
+  data_relations: null
+  falsify: null
+workflow:
+  enabled_contracts: []
+  require_plan_receipt: false
+  toolchain_pin_files: []
+  exclude_whitelist_path: null
+  test_runners: []
+  service_build_guards: []
+  delivery_mode: null
+  protected_branches: []
