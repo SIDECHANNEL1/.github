@@ -56,11 +56,11 @@ verify:
   commands:
     - name: private-disclosure
       cmd: >-
-        for f in SECURITY.md profile/README.md CONTRIBUTING.md SUPPORT.md ISSUE_TEMPLATE/bug.yml; do
+        for f in SECURITY.md profile/README.md CONTRIBUTING.md SUPPORT.md .github/ISSUE_TEMPLATE/bug.yml; do
           grep -Fq https://github.com/SIDECHANNEL1/.github/security/advisories/new "$f" || exit 1;
         done
     - name: templates
-      cmd: test -s ISSUE_TEMPLATE/bug.yml && test -s ISSUE_TEMPLATE/feature.yml && test -s PULL_REQUEST_TEMPLATE.md
+      cmd: test -s .github/ISSUE_TEMPLATE/bug.yml && test -s .github/ISSUE_TEMPLATE/feature.yml && test -s PULL_REQUEST_TEMPLATE.md
   check_ci_parity: true
 invariants:
   forbid_secrets: true
